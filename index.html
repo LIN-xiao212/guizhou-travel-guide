@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山水秘境 · 多彩贵州 — 深度旅游攻略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald-deep: #1a3c2a;
+    --emerald: #2d5a3f;
+    --emerald-light: #4a7c59;
+    --jade: #6b9b6f;
+    --mist: #e8e3db;
+    --mist-light: #f5f0eb;
+    --silver: #c8c0b4;
+    --silver-bright: #e0dcd5;
+    --earth: #8b6914;
+    --earth-light: #c4956a;
+    --ink: #1a1a1a;
+    --ink-light: #3a3a3a;
+    --paper: #faf7f3;
+    --accent-gold: #d4a853;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --text-light: #8a8a8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Jost', 'Noto Serif SC', sans-serif;
+    background: var(--paper);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── MIST BACKGROUND ─── */
+  #mist-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(0px);
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(26, 60, 42, 0.92);
+    backdrop-filter: blur(20px);
+    padding: 0.8rem 3rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: color 0.3s;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent-gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a:hover { color: var(--accent-gold); }
+
+  /* ─── MUSIC TOGGLE ─── */
+  .music-toggle {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .music-toggle:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .music-toggle.playing {
+    background: rgba(212, 168, 83, 0.2);
+    border-color: var(--accent-gold);
+    animation: musicPulse 2s infinite;
+  }
+
+  @keyframes musicPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,168,83,0.3); }
+    50% { box-shadow: 0 0 20px 4px rgba(212,168,83,0.15); }
+  }
+
+  .sound-icon {
+    display: inline-flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 14px;
+  }
+
+  .sound-icon span {
+    width: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    animation: soundBar 0.8s infinite ease-in-out;
+  }
+
+  .sound-icon span:nth-child(1) { height: 6px; animation-delay: 0s; }
+  .sound-icon span:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+  .sound-icon span:nth-child(3) { height: 9px; animation-delay: 0.3s; }
+  .sound-icon span:nth-child(4) { height: 12px; animation-delay: 0.45s; }
+
+  @keyframes soundBar {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+  }
+
+  .music-toggle.paused .sound-icon span { animation-play-state: paused; }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0d1f15 0%, #1a3c2a 30%, #2d5a3f 60%, #1a3c2a 100%);
+    overflow: hidden;
+  }
+
+  .hero-mountains {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60%;
+    background:
+      radial-gradient(ellipse at 20% 100%, rgba(107,155,111,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 100%, rgba(42,90,62,0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(26,60,42,0.6) 0%, transparent 60%);
+    clip-path: polygon(0% 60%, 8% 30%, 15% 45%, 22% 25%, 30% 38%, 38% 20%, 45% 35%, 52% 15%, 60% 32%, 68% 22%, 75% 40%, 82% 28%, 90% 45%, 100% 30%, 100% 100%, 0% 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.5rem 2rem;
+    border: 1px solid rgba(212,168,83,0.5);
+    border-radius: 50px;
+    color: var(--accent-gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    animation: fadeInDown 1s ease-out;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    animation: fadeInUp 1s ease-out 0.2s both;
+  }
+
+  .hero-title .emerald {
+    color: #7ecb8a;
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-top: 1.5rem;
+    letter-spacing: 0.1em;
+    animation: fadeInUp 1s ease-out 0.4s both;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeInUp 1s ease-out 0.8s both, floatDown 2s infinite ease-in-out 1.5s;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── FLOATING DECORATIONS ─── */
+  .float-leaf {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.08;
+    animation: floatLeaf 20s infinite linear;
+    pointer-events: none;
+    color: #7ecb8a;
+  }
+
+  @keyframes floatLeaf {
+    0% { transform: translateY(100vh) rotate(0deg) scale(1); opacity: 0; }
+    10% { opacity: 0.08; }
+    90% { opacity: 0.08; }
+    100% { transform: translateY(-10vh) rotate(720deg) scale(0.5); opacity: 0; }
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--emerald-light);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--emerald-deep);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .section-title .en {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.35em;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-desc {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ─── ATTRACTION CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    group: true;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .card-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover .card-image {
+    transform: scale(1.08);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(26,60,42,0.85);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+
+  .card-body {
+    padding: 1.8rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--emerald-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-location {
+    font-size: 0.85rem;
+    color: var(--emerald-light);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .card-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .card-highlight {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    border-bottom: 2px solid var(--accent-gold);
+    transition: all 0.3s;
+  }
+
+  .card:hover .card-highlight {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* ─── FEATURED ATTRACTION ─── */
+  .featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin: 6rem 0;
+  }
+
+  .featured-image-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .featured-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .featured-image-wrap:hover img {
+    transform: scale(1.05);
+  }
+
+  .featured-image-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(26,60,42,0.1), transparent 60%);
+  }
+
+  .featured-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(26,60,42,0.06);
+    line-height: 0.7;
+    margin-bottom: -1rem;
+  }
+
+  .featured-content h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--emerald-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .featured-content .location {
+    color: var(--emerald-light);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .featured-content p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .featured-stats {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--silver-bright);
+  }
+
+  .featured-stat {
+    text-align: center;
+  }
+
+  .featured-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--emerald);
+  }
+
+  .featured-stat .label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── ITINERARY ─── */
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--emerald), var(--jade), transparent);
+    border-radius: 1px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: all 0.4s;
+  }
+
+  .timeline-item:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    transform: translateX(4px);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3.35rem;
+    top: 2.5rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--emerald);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 4px var(--jade);
+  }
+
+  .timeline-day {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--emerald-light);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--emerald-deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-item p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* ─── FOOD GRID ─── */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .food-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+  }
+
+  .food-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+
+  .food-card:hover img {
+    transform: scale(1.1);
+  }
+
+  .food-card .food-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.5rem 1.5rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: #fff;
+  }
+
+  .food-card .food-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .food-card .food-desc {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  /* ─── TIPS ─── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tip-card {
+    padding: 2rem;
+    background: #fff;
+    border-radius: 16px;
+    border-left: 4px solid var(--emerald);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: all 0.4s;
+  }
+
+  .tip-card:hover {
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+    border-left-color: var(--accent-gold);
+  }
+
+  .tip-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .tip-card h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--emerald-deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .tip-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--emerald-deep);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-top: 4rem;
+  }
+
+  footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  footer .quote {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    color: var(--accent-gold);
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+  }
+
+  footer .credit {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    line-height: 1.8;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 20px rgba(26,60,42,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s;
+    pointer-events: none;
+  }
+
+  .back-to-top.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .back-to-top:hover {
+    background: var(--emerald-light);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(26,60,42,0.4);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .featured { grid-template-columns: 1fr; gap: 2rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .timeline { padding-left: 2rem; }
+    .timeline-item::before { left: -2.35rem; }
+  }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    cursor: pointer;
+  }
+
+  .lightbox.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    transition: transform 0.4s;
+  }
+
+  .lightbox.open img {
+    transform: scale(1);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+
+  .lightbox-close:hover { opacity: 1; }
+
+  /* ─── MUSIC PANEL ─── */
+  .music-panel {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 999;
+    background: rgba(26,60,42,0.9);
+    backdrop-filter: blur(20px);
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: all 0.4s;
+  }
+
+  .music-panel:hover {
+    background: rgba(26,60,42,0.95);
+  }
+
+  .music-panel .track-info {
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .music-panel .play-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    color: var(--emerald-deep);
+  }
+
+  .music-panel .play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(212,168,83,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- MIST CANVAS -->
+<canvas id="mist-canvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-logo">⛰ Guizhou</div>
+  <ul class="nav-links">
+    <li><a href="#attractions">景点</a></li>
+    <li><a href="#itinerary">行程</a></li>
+    <li><a href="#food">美食</a></li>
+    <li><a href="#tips">贴士</a></li>
+  </ul>
+  <div></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-mountains"></div>
+
+  <!-- Floating leaves -->
+  <div class="float-leaf" style="left:5%;animation-delay:0s;">🍃</div>
+  <div class="float-leaf" style="left:15%;animation-delay:4s;font-size:1.5rem;">🌿</div>
+  <div class="float-leaf" style="left:25%;animation-delay:7s;">🍃</div>
+  <div class="float-leaf" style="left:70%;animation-delay:2s;font-size:2.5rem;">🌿</div>
+  <div class="float-leaf" style="left:82%;animation-delay:5s;">🍃</div>
+  <div class="float-leaf" style="left:90%;animation-delay:9s;font-size:1.8rem;">🍂</div>
+  <div class="float-leaf" style="left:40%;animation-delay:11s;">🌿</div>
+  <div class="float-leaf" style="left:55%;animation-delay:3s;font-size:2.2rem;">🍃</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Guizhou Travel Guide 2026</div>
+    <h1 class="hero-title">
+      山水<span class="emerald">秘境</span><br>多彩贵州
+    </h1>
+    <p class="hero-subtitle">亚洲第一大瀑布 · 世界最大苗寨 · 地球腰带上的绿宝石</p>
+  </div>
+
+  <div class="hero-scroll">向下探索</div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Overview</span>
+    <h2 class="section-title">
+      <span class="en">The Emerald of Southwest China</span>
+      为什么是贵州？
+    </h2>
+    <p class="section-desc">
+      贵州，中国西南的清凉秘境。夏季均温<strong>23°C</strong>，喀斯特地貌、苗族风情、国酒茅台——这里是一个被严重低估的旅行目的地。2025年，贵州更以<strong>240小时过境免签</strong>欢迎全球游客。
+    </p>
+  </div>
+
+  <div class="featured-stats" style="justify-content:center;margin-top:3rem;">
+    <div class="featured-stat reveal reveal-delay-1">
+      <div class="num">23°C</div>
+      <div class="label">夏季均温</div>
+    </div>
+    <div class="featured-stat reveal reveal-delay-2">
+      <div class="num">17.6万</div>
+      <div class="label">平方公里面积</div>
+    </div>
+    <div class="featured-stat reveal reveal-delay-3">
+      <div class="num">49个</div>
+      <div class="label">民族聚居</div>
+    </div>
+    <div class="featured-stat reveal reveal-delay-4">
+      <div class="num">4处</div>
+      <div class="label">世界遗产</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section id="attractions">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Must-Visit</span>
+    <h2 class="section-title">
+      <span class="en">Nature's Masterpieces &amp; Cultural Gems</span>
+      必去景点
+    </h2>
+  </div>
+
+  <!-- Featured: Huangguoshu -->
+  <div class="featured reveal">
+    <div class="featured-image-wrap">
+      <img src="images/waterfall.jpg" alt="黄果树瀑布" loading="lazy" onclick="openLightbox(this.src)">
+    </div>
+    <div class="featured-content">
+      <div class="featured-number">01</div>
+      <h3>黄果树瀑布</h3>
+      <div class="location">📍 安顺市 · 亚洲第一大瀑布</div>
+      <p>
+        高<strong>77.8米</strong>、宽<strong>101米</strong>，这是亚洲最大的瀑布群。穿行于<b>水帘洞</b>中，感受万马奔腾般的水流从头顶倾泻——86版《西游记》在此取景，让你亲历"花果山福地，水帘洞洞天"的震撼。
+      </p>
+      <div class="featured-stats">
+        <div class="featured-stat">
+          <div class="num">77.8m</div>
+          <div class="label">瀑布高度</div>
+        </div>
+        <div class="featured-stat">
+          <div class="num">101m</div>
+          <div class="label">瀑布宽度</div>
+        </div>
+        <div class="featured-stat">
+          <div class="num">¥160</div>
+          <div class="label">旺季门票</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured: Xijiang Miao Village -->
+  <div class="featured reveal" style="direction:rtl;">
+    <div class="featured-content" style="direction:ltr;">
+      <div class="featured-number">02</div>
+      <h3>西江千户苗寨</h3>
+      <div class="location">📍 黔东南雷山县 · 世界最大苗寨</div>
+      <p>
+        超过<strong>1400户</strong>吊脚楼依山层叠——当夜幕降临，万家灯火如繁星坠落山间，被誉为"<b>中国版千与千寻</b>"。穿上苗族盛装、体验蜡染手作、赴一场苗家长桌宴，感受千年文化传承。
+      </p>
+      <div class="featured-stats">
+        <div class="featured-stat">
+          <div class="num">1400+</div>
+          <div class="label">吊脚楼户数</div>
+        </div>
+        <div class="featured-stat">
+          <div class="num">¥90</div>
+          <div class="label">门票价格</div>
+        </div>
+        <div class="featured-stat">
+          <div class="num">19:00</div>
+          <div class="label">亮灯时间</div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-image-wrap" style="direction:ltr;">
+      <img src="images/village.jpg" alt="西江千户苗寨" loading="lazy" onclick="openLightbox(this.src)">
+    </div>
+  </div>
+
+  <!-- Card Grid -->
+  <div class="cards-grid">
+    <div class="card reveal reveal-delay-1">
+      <span class="card-badge">世界遗产</span>
+      <img class="card-image" src="images/mountain.jpg" alt="梵净山" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="card-body">
+        <h3 class="card-title">梵净山</h3>
+        <div class="card-location">📍 铜仁市 · 云海之上的天空之城</div>
+        <p class="card-desc">2572米海拔的佛教圣山，红云金顶双峰间的天桥令人惊叹。日出云海、蘑菇石奇观，是摄影爱好者的天堂。</p>
+        <span class="card-highlight">🎫 门票 ¥100 · 需提前3天预约</span>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-2">
+      <span class="card-badge">绿宝石</span>
+      <img class="card-image" src="images/bridge.jpg" alt="荔波小七孔" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="card-body">
+        <h3 class="card-title">荔波小七孔</h3>
+        <div class="card-location">📍 荔波县 · 地球腰带上的绿宝石</div>
+        <p class="card-desc">翡翠色的卧龙潭、68级跌水瀑布、水上森林——仿佛闯入绿野仙踪。清晨6点的古桥仙气缭绕，出片率100%。</p>
+        <span class="card-highlight">🎫 门票 ¥120 · 建议早上6点入园</span>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-3">
+      <span class="card-badge">地下奇观</span>
+      <img class="card-image" src="images/cave.jpg" alt="织金洞" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="card-body">
+        <h3 class="card-title">织金洞</h3>
+        <div class="card-location">📍 毕节市 · 中国溶洞之王</div>
+        <p class="card-desc">"黄山归来不看岳，织金洞外无洞天"。银雨树、霸王盔等钟乳石奇观，12个大厅面积超70万平方米。</p>
+        <span class="card-highlight">🎫 门票 ¥130 · 洞内恒温10-16°C</span>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-1">
+      <span class="card-badge">2200年历史</span>
+      <img class="card-image" src="images/ancient_town.jpg" alt="镇远古镇" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="card-body">
+        <h3 class="card-title">镇远古镇</h3>
+        <div class="card-location">📍 黔东南 · 舞阳河太极古城</div>
+        <p class="card-desc">舞阳河以"S"形穿城而过，形如太极。夜游船上赏两岸灯笼、登青龙洞悬崖寺庙——时光在这里慢了千年。</p>
+        <span class="card-highlight">🎫 古镇免费 · 游船 ¥80-120</span>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-2">
+      <span class="card-badge">万峰成林</span>
+      <img class="card-image" src="images/terrace.jpg" alt="万峰林" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="card-body">
+        <h3 class="card-title">万峰林</h3>
+        <div class="card-location">📍 兴义市 · 中国最大喀斯特峰林</div>
+        <p class="card-desc">徐霞客赞曰："天下山峰何其多，唯有此处峰成林"。八卦田骑行、万峰湖泛舟，田园诗画尽在眼前。</p>
+        <span class="card-highlight">🎫 门票 ¥60-70 · 建议骑行游览</span>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-3">
+      <span class="card-badge">丹霞绝壁</span>
+      <img class="card-image" src="images/food.jpg" alt="赤水丹霞" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="card-body">
+        <h3 class="card-title">赤水丹霞</h3>
+        <div class="card-location">📍 遵义市 · 世界自然遗产</div>
+        <p class="card-desc">红色砂岩绝壁与飞瀑交相辉映。佛光岩高1127米的环形赤壁，赤水大瀑布宽81米，感受大自然的鬼斧神工。</p>
+        <span class="card-highlight">🎫 门票 ¥80-90 · 穿防滑鞋</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section id="itinerary" style="background:linear-gradient(180deg, transparent 0%, rgba(107,155,111,0.06) 50%, transparent 100%);">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Itinerary</span>
+    <h2 class="section-title">
+      <span class="en">The Perfect 6-Day Journey</span>
+      经典6日环线
+    </h2>
+    <p class="section-desc">从贵阳出发，串联贵州精华景点，不走回头路，每天都有惊喜。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-day">Day 1</div>
+      <h4>🏙 贵阳 · 城市初遇</h4>
+      <p>抵达贵阳龙洞堡机场，游览<b>甲秀楼</b>（晚8点亮灯绝美），夜晚漫步<b>青云市集</b>，尝遍丝娃娃、肠旺面、豆腐圆子。住贵阳市区。</p>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-day">Day 2</div>
+      <h4>💧 安顺 · 黄果树瀑布</h4>
+      <p>高铁30分钟直达安顺。上午陡坡塘（西游记取景地）→ 下午天星桥下半段（银链坠潭）→ 傍晚大瀑布水帘洞。建议赶早入园，穿雨衣！住安顺。</p>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-day">Day 3</div>
+      <h4>🌿 荔波 · 小七孔</h4>
+      <p>清晨6点冲第一波入园，拍无人古桥。卧龙潭 → 鸳鸯湖划透明船 → 68级瀑布 → 水上森林。白裙拍照绝美！下午前往西江苗寨，住半山腰观景客栈。</p>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-day">Day 4</div>
+      <h4>🏘 西江千户苗寨</h4>
+      <p>清晨拍晨雾吊脚楼日出 → 穿上苗族盛装拍照（¥20-80）→ 体验蜡染手作 → 傍晚观景台看万家灯火（19:00亮灯）→ 苗家长桌宴感受"高山流水"敬酒礼。</p>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-4">
+      <div class="timeline-day">Day 5</div>
+      <h4>🏮 镇远古镇</h4>
+      <p>探索2200年历史的太极古城。舞阳河夜游赏两岸灯笼、登青龙洞悬崖寺庙、漫步青石板古街。尝一碗当地绿豆豆花，住河畔客栈听水入眠。</p>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-4">
+      <div class="timeline-day">Day 6</div>
+      <h4>⛰ 梵净山 → 返程</h4>
+      <p>早起登梵净山（5点出发），看日出云海、红云金顶、蘑菇石。下午返回贵阳，购买伴手礼（苗族银饰、蜡染、茅台酒），结束难忘的贵州之旅。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Gastronomy</span>
+    <h2 class="section-title">
+      <span class="en">A Feast for the Senses</span>
+      黔味美食
+    </h2>
+    <p class="section-desc">贵州菜的灵魂是<b>酸</b>和<b>辣</b>——"三天不吃酸，走路打蹿蹿"。从苗家酸汤鱼到贵阳肠旺面，每一口都是山野的馈赠。</p>
+  </div>
+
+  <div class="food-grid">
+    <div class="food-card reveal reveal-delay-1">
+      <img src="images/food.jpg" alt="酸汤鱼" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="food-info">
+        <div class="food-name">🐟 酸汤鱼</div>
+        <div class="food-desc">苗家红酸汤 + 稻香鲤，不吃等于白来贵州！凯里亮欢寨上过《舌尖》</div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-2">
+      <img src="images/ancient_town.jpg" alt="肠旺面" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="food-info">
+        <div class="food-name">🍜 肠旺面</div>
+        <div class="food-desc">红油猪肠+血旺面，贵阳早餐扛把子。鲜香麻辣一碗入魂</div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-3">
+      <img src="images/bridge.jpg" alt="丝娃娃" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="food-info">
+        <div class="food-name">🫓 丝娃娃</div>
+        <div class="food-desc">薄饼卷十几种小菜蘸酸辣酱，清爽开胃，贵州版春卷</div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-4">
+      <img src="images/terrace.jpg" alt="辣子鸡" loading="lazy" onclick="openLightbox(this.src)">
+      <div class="food-info">
+        <div class="food-name">🌶 黔味辣子鸡</div>
+        <div class="food-desc">干香麻辣，与川味不同，更偏干香浓郁，下饭神器</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;padding:2rem;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.04);" class="reveal">
+    <p style="font-family:'Noto Serif SC',serif;font-size:1.1rem;color:var(--emerald-deep);line-height:2;">
+      🍽 <strong>必去美食地标</strong>：贵阳<b>青云市集</b> · <b>二七路小吃街</b> · 凯里<b>亮欢寨</b>酸汤鱼 · 安顺<b>夺夺粉</b>小火锅<br>
+      ⚠️ <strong>温馨提示</strong>：不能吃辣提前说"免辣/微辣"，折耳根（鱼腥草）谨慎尝试 😄
+    </p>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Essential Tips</span>
+    <h2 class="section-title">
+      <span class="en">Travel Smart in Guizhou</span>
+      实用贴士
+    </h2>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card reveal reveal-delay-1">
+      <div class="tip-icon">🌤</div>
+      <h4>天气与穿搭</h4>
+      <p>"天无三日晴"——随身带晴雨两用伞。山区早晚温差大，备薄外套+舒适运动鞋。梵净山顶即使夏天也需外套。</p>
+    </div>
+
+    <div class="tip-card reveal reveal-delay-2">
+      <div class="tip-icon">🚄</div>
+      <h4>交通出行</h4>
+      <p>贵阳龙洞堡机场通地铁2号线。高铁贵阳→安顺30分钟，→凯里1小时。微信小程序"贵州好行"可订景区直通车。</p>
+    </div>
+
+    <div class="tip-card reveal reveal-delay-3">
+      <div class="tip-icon">🎫</div>
+      <h4>门票预订</h4>
+      <p>热门景区（梵净山、黄果树）建议提前3天在"一码游贵州"平台预约。旺季门票紧张，务必提前规划！</p>
+    </div>
+
+    <div class="tip-card reveal reveal-delay-4">
+      <div class="tip-icon">📸</div>
+      <h4>最佳拍摄时间</h4>
+      <p>小七孔古桥：早上6-7点无人 · 甲秀楼：晚8点亮灯 · 苗寨夜景：晚7点亮灯 · 梵净山日出：早5点前到达。</p>
+    </div>
+
+    <div class="tip-card reveal reveal-delay-1">
+      <div class="tip-icon">💰</div>
+      <h4>预算参考</h4>
+      <p>人均约1200-2500元（不含大交通）。门票总计约600-800元，住宿100-300元/晚，美食每餐30-80元，丰俭由人。</p>
+    </div>
+
+    <div class="tip-card reveal reveal-delay-2">
+      <div class="tip-icon">🛍</div>
+      <h4>购物注意</h4>
+      <p>苗族银饰、蜡染布料、茅台酒是经典伴手礼。银饰和苗药建议在正规店铺购买，路边小摊品质参差不齐。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3>山水贵州，等你来</h3>
+  <p class="quote">"天下山峰何其多，唯有此处峰成林。" —— 徐霞客《黔游日记》</p>
+  <p class="credit">
+    贵州旅游攻略 · Guizhou Travel Guide 2026<br>
+    图片素材来源网络 · 背景音乐来自 Pixabay<br>
+    Made with ❤️ for travelers
+  </p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- MUSIC PANEL -->
+<div class="music-panel" id="musicPanel">
+  <button class="play-btn" id="playBtn" onclick="toggleMusic()" title="播放/暂停">▶</button>
+  <span class="track-info">🎵 古风雅韵 · 背景音乐</span>
+</div>
+
+<!-- AUDIO ELEMENT -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="audio/bg_music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* ─── MIST PARTICLES ─── */
+  const canvas = document.getElementById('mist-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animId;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height + 50;
+      this.size = Math.random() * 120 + 40;
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.speedY = -(Math.random() * 0.4 + 0.15);
+      this.opacity = Math.random() * 0.06 + 0.02;
+      this.life = 1;
+      this.decay = Math.random() * 0.001 + 0.0003;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.life -= this.decay;
+      if (this.life <= 0 || this.y < -200 || this.x < -200 || this.x > canvas.width + 200) {
+        this.reset();
+      }
+    }
+    draw(ctx) {
+      const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+      gradient.addColorStop(0, `rgba(200,220,210,${this.opacity * this.life})`);
+      gradient.addColorStop(0.5, `rgba(180,200,190,${this.opacity * this.life * 0.5})`);
+      gradient.addColorStop(1, `rgba(160,180,170,0)`);
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 25; i++) {
+    particles.push(new Particle());
+  }
+
+  function animateMist() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(ctx); });
+    animId = requestAnimationFrame(animateMist);
+  }
+  animateMist();
+
+  /* ─── NAVBAR SCROLL ─── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backToTop').classList.toggle('show', window.scrollY > 600);
+  });
+
+  /* ─── SCROLL REVEAL ─── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ─── LIGHTBOX ─── */
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  /* ─── MUSIC ─── */
+  const bgMusic = document.getElementById('bgMusic');
+  const playBtn = document.getElementById('playBtn');
+  const musicPanel = document.getElementById('musicPanel');
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      bgMusic.pause();
+      playBtn.textContent = '▶';
+      musicPanel.classList.remove('playing');
+      isPlaying = false;
+    } else {
+      bgMusic.play().then(() => {
+        playBtn.textContent = '⏸';
+        musicPanel.classList.add('playing');
+        isPlaying = true;
+      }).catch(() => {
+        alert('请先点击页面任意位置，再播放音乐 🎵');
+      });
+    }
+  }
+
+  // Auto-play on first user interaction
+  let musicStarted = false;
+  document.addEventListener('click', function initMusic() {
+    if (!musicStarted) {
+      bgMusic.volume = 0.35;
+      bgMusic.play().then(() => {
+        playBtn.textContent = '⏸';
+        musicPanel.classList.add('playing');
+        isPlaying = true;
+      }).catch(() => {});
+      musicStarted = true;
+    }
+  }, { once: true });
+
+  /* ─── SMOOTH SCROLL FOR NAV ─── */
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
